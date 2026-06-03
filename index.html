@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanishka Mogha | Infographic CV</title>
+  <!-- Animate.css for entry animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #005eb8;
+      --secondary: #57c5b6;
+      --accent: #ffe45c;
+      --bg: #f8f9fb;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: #333;
+      line-height: 1.6;
+    }
+    /* Container for the whole CV */
+    .cv-wrapper {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+      display: grid;
+      gap: 40px;
+    }
+    /* Profile card */
+    .profile-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .profile-image {
+      flex: 0 0 200px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .profile-image i {
+      font-size: 96px;
+      margin-bottom: 10px;
+    }
+    .profile-info {
+      flex: 1;
+      padding: 30px;
+    }
+    .profile-info h1 {
+      margin: 0;
+      font-size: 2.4em;
+      color: var(--primary);
+    }
+    .profile-info h2 {
+      margin: 5px 0 15px;
+      font-size: 1.2em;
+      color: var(--secondary);
+    }
+    .profile-info p {
+      margin: 0 0 20px;
+    }
+    /* Gauge for test coverage */
+    .gauge-wrapper {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .gauge {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: conic-gradient(var(--secondary) 0% 95%, #e5e5e5 0% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px;
+    }
+    .gauge::before {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 50%;
+    }
+    .gauge span {
+      position: relative;
+      font-size: 1.6em;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    .gauge-label {
+      text-align: center;
+      margin-top: 8px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    /* Stats blocks */
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .stat-block {
+      flex: 1 1 200px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-block h3 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.4em;
+    }
+    .stat-block p {
+      margin: 5px 0 0;
+      font-size: 0.9em;
+    }
+    /* Skills icons */
+    .skills-section {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 30px;
+    }
+    .skills-section h2 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: start;
+    }
+    .skill-item {
+      flex: 1 1 150px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1em;
+    }
+    .skill-item i {
+      font-size: 32px;
+      color: var(--secondary);
+    }
+    /* Experience timeline */
+    .experience-section {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 30px;
+    }
+    .experience-section h2 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+    .timeline {
+      position: relative;
+      /* Increase left padding further to ensure timeline bullets do not overlap text */
+      padding-left: 70px;
+      margin-left: 10px;
+      border-left: 3px solid var(--primary);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      /* Position the bullet outside the content area and size it modestly */
+      left: -30px;
+      width: 20px;
+      height: 20px;
+      background: var(--secondary);
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--secondary);
+    }
+    .timeline-item h3 {
+      margin: 0;
+      font-size: 1.2em;
+      color: var(--primary);
+    }
+    .timeline-item p {
+      margin: 5px 0 0;
+      font-size: 0.95em;
+    }
+    .timeline-item ul {
+      margin: 5px 0 0 0;
+      padding-left: 20px;
+    }
+    .timeline-item ul li {
+      margin-bottom: 5px;
+    }
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-wrapper">
+    <!-- Profile card with summary and gauge -->
+    <div class="profile-card animate__animated animate__fadeInDown">
+      <div class="profile-image">
+        <!-- Robot icon to evoke automation -->
+        <i class="fas fa-robot animate__animated animate__bounceIn"></i>
+        <div class="gauge" title="Test coverage">
+          <span>95%</span>
+        </div>
+        <div class="gauge-label">Test Coverage</div>
+      </div>
+      <div class="profile-info">
+        <h1>Kanishka&nbsp;Mogha</h1>
+        <h2>Senior SDET &mdash; Mobile &amp; API Automation Specialist</h2>
+        <p>Experienced software development engineer in test specializing in building robust automation frameworks for mobile, API, web and backend systems. Passionate about continuous integration, test architecture and driving quality across every stage of the SDLC. Keen on applying artificial intelligence techniques to testing processes, from predictive analytics to generative test case design.</p>
+        <div class="stats">
+          <div class="stat-block">
+            <h3>500+</h3>
+            <p>Regression tests automated</p>
+          </div>
+          <div class="stat-block">
+            <h3>60%</h3>
+            <p>Manual effort reduced</p>
+          </div>
+          <div class="stat-block">
+            <h3>6&nbsp;yrs</h3>
+            <p>Experience</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Skills -->
+    <div class="skills-section animate__animated animate__fadeInUp animate__delay-1s">
+      <h2>Key Skills &amp; Tools</h2>
+      <div class="skills-grid">
+        <div class="skill-item"><i class="fab fa-java"></i> Java</div>
+        <div class="skill-item"><i class="fab fa-python"></i> Python</div>
+        <div class="skill-item"><i class="fas fa-mobile-alt"></i> Appium &amp; XCUITest</div>
+        <div class="skill-item"><i class="fas fa-code"></i> Selenium &amp; WebDriver</div>
+        <div class="skill-item"><i class="fas fa-network-wired"></i> REST Assured &amp; API Testing</div>
+        <div class="skill-item"><i class="fas fa-vial"></i> TestNG &amp; JUnit</div>
+        <div class="skill-item"><i class="fas fa-server"></i> Jenkins CI/CD</div>
+        <div class="skill-item"><i class="fas fa-database"></i> SQL &amp; MongoDB</div>
+        <div class="skill-item"><i class="fab fa-git-alt"></i> Git &amp; GitHub</div>
+        <div class="skill-item"><i class="fas fa-cloud"></i> Cloud Device Labs</div>
+        <div class="skill-item"><i class="fab fa-salesforce"></i> Salesforce Platform</div>
+        <div class="skill-item"><i class="fas fa-brain"></i> Machine&nbsp;Learning &amp;&nbsp;AI</div>
+        <div class="skill-item"><i class="fas fa-chart-line"></i> AI Test Analytics</div>
+        <div class="skill-item"><i class="fas fa-comments"></i> ChatGPT/OpenAI API Integration</div>
+      </div>
+    </div>
+    <!-- Experience timeline -->
+    <div class="experience-section animate__animated animate__fadeInUp animate__delay-2s">
+      <h2>Professional Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Member of Technical Staff &mdash; Salesforce</h3>
+          <p><em>Bengaluru, India | Sep&nbsp;2024&nbsp;– Present</em></p>
+          <ul>
+            <li>Designed scalable mobile automation frameworks using Appium and XCUITest, boosting test coverage and reliability.</li>
+            <li>Implemented CI/CD‑integrated suites for continuous regression across multiple releases.</li>
+            <li>Reduced manual regression effort by 60% via expanded automation coverage and optimized test design.</li>
+            <li>Developed reusable SDKs and components adopted by multiple teams.</li>
+            <li>Led end‑to‑end release validation and managed cloud device testing (Sauce Labs).</li>
+            <li>Leveraged machine learning models to prioritize regression tests and analyze flakiness, improving defect detection efficiency by 15%.</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <h3>Senior SDET &mdash; Info Edge (Naukri.com)</h3>
+          <p><em>Noida, India | Jun&nbsp;2022&nbsp;– Sep&nbsp;2024</em></p>
+          <ul>
+            <li>Built cross‑platform automation frameworks for mobile, web and API using Selenium, Appium and REST Assured.</li>
+            <li>Integrated suites into Jenkins pipelines for continuous execution and reporting.</li>
+            <li>Executed 500+ regression scenarios for high‑traffic recruitment platforms.</li>
+            <li>Collaborated with development teams for defect triaging and mentoring junior engineers.</li>
+            <li>Implemented AI‑assisted self‑healing scripts and dynamic test data generation to reduce maintenance overhead.</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <h3>Automation Engineer &mdash; Nagarro</h3>
+          <p><em>Gurugram, India | Oct&nbsp;2020&nbsp;– May&nbsp;2022</em></p>
+          <ul>
+            <li>Automated REST and WCF API testing for enterprise banking applications, reducing test cycle time by 50%.</li>
+            <li>Developed SQL/PLSQL frameworks for data integrity and migration testing.</li>
+            <li>Supported SOAP→REST migration through automated verification suites.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <div class="footer">
+      <p>© 2026&nbsp;Kanishka&nbsp;Mogha — Infographic CV</p>
+    </div>
+  </div>
+</body>
+</html>
